@@ -149,12 +149,19 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 63.99rem) and (orientation: portrait) {
   .backdrop--split .backdrop__img { object-position: 65% 50%; }
 }
+/* The wash. It used to run to solid black across the middle third of the
+   screen, because the photograph's lit door sits there and the faintest text
+   on the site (--fg-faint) needs its ground under 0.026 luminance to hold
+   4.5:1. The picture then showed only in a band at the top and the foot of
+   the screen. Since the photograph's own highlights are held down for every
+   screen (Backdrop.tsx), 0.70 is enough everywhere — measured against the
+   brightest pixel of each row — so the wash is even and the picture carries
+   the whole screen. A touch lighter at the very foot, where the photograph
+   is almost black on its own. */
 .backdrop::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(to bottom,
-    rgb(10 10 10 / 0.70) 0%, rgb(10 10 10 / 0.80) 11.11%, rgb(10 10 10 / 0.90) 22.22%,
-    rgb(10 10 10 / 1) 33.33%, rgb(10 10 10 / 1) 66.67%,
-    rgb(10 10 10 / 0.90) 77.78%, rgb(10 10 10 / 0.80) 88.89%, rgb(10 10 10 / 0.70) 100%);
+    rgb(10 10 10 / 0.70) 0%, rgb(10 10 10 / 0.70) 86%, rgb(10 10 10 / 0.62) 100%);
 }
 @media print { .backdrop { display: none; } }
 /* High-contrast modes drop background images, the wash with them, and would

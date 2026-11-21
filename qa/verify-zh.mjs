@@ -28,7 +28,7 @@ const IMAGE_HOSTS = /googleusercontent\.com|ggpht\.com|fbcdn\.net|cdninstagram\.
 // The wash as specified. Browsers write it back in their own shorthand — 0%
 // as 0px, the closing 100% left off — so both sides are put in that form.
 // The room at 30 20 10 0 0 0 0 10 20 30 % in ten even steps down the screen.
-const GRADIENT = "linear-gradient(rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.8) 11.11%, rgba(10, 10, 10, 0.9) 22.22%, rgb(10, 10, 10) 33.33%, rgb(10, 10, 10) 66.67%, rgba(10, 10, 10, 0.9) 77.78%, rgba(10, 10, 10, 0.8) 88.89%, rgba(10, 10, 10, 0.7) 100%)";
+const GRADIENT = "linear-gradient(rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.7) 86%, rgba(10, 10, 10, 0.62) 100%)";
 // WebKit also writes 22.22% back as 22.219999%, so stops are compared to two places.
 const plain = (g) => g.replace(/\s+0(px|%)(?=[,)])/g, " 0%").replace(/\s+100%\)$/, ")").replace(/^linear-gradient\(to bottom,\s*/, "linear-gradient(")
   .replace(/(\d+\.\d+)%/g, (_, n) => `${Number(n).toFixed(2)}%`);
@@ -470,12 +470,16 @@ for (const [engineName, engine] of [["Chrome", b], ["WebKit", await webkit.launc
     const drift = Math.max(diff(frames[0], frames[1]), diff(frames[0], frames[2]));
     pass(`${vlabel}: the room stays put — identical at the top, middle and end of the page`, drift <= 2, `largest pixel change ${drift}`);
     const band = bandStats(frames[0], 0.34, 0.66), top = bandStats(frames[0], 0, 0.1), bottom = bandStats(frames[0], 0.9, 1);
-    // The middle is black; outside it the photograph shows through. How much
-    // depends on the picture — the olive tree's lower third is dark asphalt,
-    // which comes through as next to nothing — so it is asked of the top or
-    // the bottom, and both are reported.
-    pass(`${vlabel}: black through the middle, the room faintly outside it`,
-      band.maxCh <= 12 && Math.max(top.mean, bottom.mean) > band.mean * 1.3,
+    // The room carries the whole screen. It used to be blacked out across the
+    // middle third, where the photograph's lit door falls; the picture's own
+    // highlights are held down now, so an even wash is enough and the middle
+    // shows the room as the top does. How bright that is depends on the
+    // picture — the olive tree's lower third is dark asphalt, which comes
+    // through as next to nothing — so the middle is measured against the top,
+    // and all three bands are reported. The ceiling keeps the wash honest:
+    // the photograph may never come through unwashed.
+    pass(`${vlabel}: the room carries the whole screen, with no black band through the middle`,
+      band.maxCh >= 24 && band.mean >= top.mean * 0.45 && band.mean < 0.08,
       `middle ≤ ${band.maxCh}/255 · mean luminance top ${top.mean.toFixed(4)}, middle ${band.mean.toFixed(4)}, bottom ${bottom.mean.toFixed(4)}`);
 
     // Contrast of the page's text colours over the brightest part of the room,

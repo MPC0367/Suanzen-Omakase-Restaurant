@@ -2,8 +2,8 @@ import { asset } from "@/lib/asset";
 
 /**
  * The restaurant behind every page, held still behind the content and washed
- * almost to black. It shows at the top and bottom of the screen and not at
- * all through the middle, where the reading is.
+ * back far enough to read over. It carries the whole screen: an even wash,
+ * no black band through the middle (globals.css).
  *
  * The photograph is the olive tree at the door at blue hour, on every screen
  * (the studio's choice, 2026-09-18). The empty curved counter is kept as well:
@@ -29,9 +29,12 @@ export const WIDE: keyof typeof WIDE_PHOTO = "olive";
 const TONES = { colour: "", grey: "-grey" } as const;
 const WIDE_PHOTO = { olive: false, counter: true } as const;
 const file = (photo: string, w: number, ext: string) => asset(`/photos/${photo}${TONES[TONE]}-${w}.${ext}`);
-const olive = (ext: string) => file("backdrop-tall", 680, ext);
-/** Wide screens show the olive tree twice its size, and there its brightest
-    lights are held down so the small print keeps its contrast (backdrop.mjs). */
+/** The olive tree with its brightest lights held down (backdrop.mjs). Every
+    screen shows this one, the counter layout's phones included: the picture
+    as supplied needs a wash of 0.85 over its lit door before the faintest
+    text holds 4.5:1, which is what used to black out the middle of the
+    screen, and under the even 0.70 wash it would read at about 3.5:1.
+    scripts/backdrop.mjs still builds the unheld pair; nothing uses it. */
 const oliveHeld = (ext: string) => file("backdrop-tall-held", 680, ext);
 const LANDSCAPE = "(orientation: landscape)";
 
@@ -45,17 +48,16 @@ export default function Backdrop() {
     <div className={`backdrop ${split ? "backdrop--split" : "backdrop--olive"}`} aria-hidden="true">
       <picture>
         {/* The olive tree comes at its own size, 680 × 712, and no larger. */}
-        {!split && <source media={LANDSCAPE} type="image/avif" srcSet={oliveHeld("avif")} />}
-        {!split && <source media={LANDSCAPE} type="image/webp" srcSet={oliveHeld("webp")} />}
-        {!split && <source media={LANDSCAPE} srcSet={oliveHeld("jpg")} />}
-        <source media={split ? TALL : undefined} type="image/avif" srcSet={olive("avif")} />
-        <source media={split ? TALL : undefined} type="image/webp" srcSet={olive("webp")} />
-        {split && <source media={TALL} srcSet={olive("jpg")} />}
+        {!split && <source type="image/avif" srcSet={oliveHeld("avif")} />}
+        {!split && <source type="image/webp" srcSet={oliveHeld("webp")} />}
+        {split && <source media={TALL} type="image/avif" srcSet={oliveHeld("avif")} />}
+        {split && <source media={TALL} type="image/webp" srcSet={oliveHeld("webp")} />}
+        {split && <source media={TALL} srcSet={oliveHeld("jpg")} />}
         {split && <source type="image/avif" srcSet={counter("avif")} sizes="100vw" />}
         {split && <source type="image/webp" srcSet={counter("webp")} sizes="100vw" />}
         <img
           className="backdrop__img"
-          src={split ? file("backdrop", 2048, "jpg") : olive("jpg")}
+          src={split ? file("backdrop", 2048, "jpg") : oliveHeld("jpg")}
           srcSet={split ? counter("jpg") : undefined}
           sizes={split ? "100vw" : undefined}
           alt=""
