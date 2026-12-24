@@ -1,0 +1,69 @@
+/* O2: the cookie question (consent.js, 25 Dec 2026). Each site sets the five colours below to its own; Accept and Decline
+   are drawn exactly alike. A card at the foot of the screen that never blocks the page. */
+.o2-cookie {
+  --o2c-bg: var(--paper, #fff); --o2c-ink: var(--ink, #171614); --o2c-soft: var(--ink-soft, #3b3833);
+  --o2c-line: rgb(var(--ink-rgb, 23 22 20) / 0.2); --o2c-edge: rgb(var(--ink-rgb, 23 22 20) / 0.6);
+  position: fixed; left: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 55;
+  width: min(26rem, calc(100vw - 2.5rem)); max-height: calc(100dvh - 2.5rem); overflow: auto;
+  padding: 1.15rem 1.25rem 1.25rem; background: var(--o2c-bg); color: var(--o2c-ink);
+  border: 1px solid var(--o2c-line); border-radius: 6px; box-shadow: 0 22px 54px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.06);
+  font-size: 0.9375rem; line-height: 1.55; animation: o2-cookie-in 0.28s ease-out both;
+}
+.o2-cookie:focus { outline: none; }
+.o2-cookie__h { text-wrap: balance; margin: 0 2.25rem 0.4rem 0; font-size: 1.0625rem; font-weight: 650; line-height: 1.35; letter-spacing: 0; }
+.o2-cookie__p { margin: 0; color: var(--o2c-soft); }
+.o2-cookie__p a { color: var(--o2c-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.o2-cookie__status { margin: 0.6rem 0 0; font-weight: 600; }
+.o2-cookie__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.95rem; }
+.o2-cookie__btn {
+  min-height: 2.75rem; padding: 0.5rem 0.75rem; font: inherit; font-weight: 600; line-height: 1.25; cursor: pointer;
+  color: var(--o2c-ink); background: transparent; border: 1px solid var(--o2c-edge); border-radius: 4px;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+@media (hover: hover) { .o2-cookie__btn:hover { border-color: var(--o2c-ink); background: rgb(0 0 0 / 0.05); } }
+.o2-cookie__x {
+  position: absolute; top: 0.35rem; right: 0.35rem; width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center;
+  font: 400 1.5rem/1 system-ui, sans-serif; color: var(--o2c-soft); background: transparent; border: 0; cursor: pointer;
+}
+.o2-cookie :is(a, button):focus-visible { outline: 2px solid var(--o2c-ink); outline-offset: 2px; }
+@keyframes o2-cookie-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 40rem) { .o2-cookie { left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); width: auto; } }
+@media (prefers-reduced-motion: reduce) { .o2-cookie { animation: none; } .o2-cookie__btn { transition: none; } }
+@media (forced-colors: active) { .o2-cookie, .o2-cookie__btn { border: 1px solid CanvasText; } }
+/* Sites with a bar of their own along the bottom of the screen: the card sits above it, or the bar covers both buttons. */
+.o2-cookie[data-site=certified] { bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 6rem);
+  --o2c-bg: #141416; --o2c-ink: #f4f2ee; --o2c-soft: #c9c6c0; --o2c-line: rgb(255 255 255 / 0.22); --o2c-edge: rgb(255 255 255 / 0.6); border-radius: 0; }
+.o2-cookie[data-site=certified] .o2-cookie__btn { border-radius: 0; }
+@media (hover: hover) { .o2-cookie[data-site=certified] .o2-cookie__btn:hover { background: rgb(255 255 255 / 0.08); } }
+@media (max-width: 64rem) { .o2-cookie[data-site=little-house-flower] { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 6rem); } }
+@media print { .o2-cookie { display: none; } }
+
+/* Suan Zen's own colours: the dark page, the restaurant's warm white. */
+html .o2-cookie {
+  --o2c-bg: var(--charcoal); --o2c-ink: var(--fg); --o2c-soft: #cdc5b6;
+  --o2c-line: var(--rule-strong); --o2c-edge: rgba(240, 235, 224, 0.6);
+}
+@media (hover: hover) { html .o2-cookie__btn:hover { background: rgba(240, 235, 224, 0.08); } }
+
+/* The footer's two small links */
+.foot__legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.foot__legal a, .foot__legal button {
+  font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid rgba(240, 235, 224, 0.2);
+  padding: 0 0 2px; cursor: pointer; transition: color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease);
+}
+.foot__legal a:hover, .foot__legal button:hover { color: var(--amber); border-color: var(--amber); }
+
+/* The privacy page */
+.privacy__title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.2; }
+.privacy__block, .privacy__contact { max-width: 68ch; }
+.privacy__block { margin-bottom: 1.9rem; }
+.privacy__block p, .privacy__contact { color: #cdc5b6; line-height: 1.75; overflow-wrap: anywhere; }
+.privacy__h { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.45rem; }
+.privacy__part { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); margin: 3.2rem 0 1.5rem; }
+.privacy__link { color: var(--fg); border-bottom: 1px solid var(--rule-strong); }
+.privacy__link:hover { color: var(--amber); border-color: var(--amber); }
+.privacy__btn {
+  margin-top: 1.6rem; min-height: 48px; padding: 0.7rem 1.3rem; font: inherit; font-weight: 500; cursor: pointer;
+  color: var(--fg); background: transparent; border: 1px solid rgba(240, 235, 224, 0.6); border-radius: 2px;
+}
+.privacy__btn:hover { color: var(--amber); border-color: var(--amber); }

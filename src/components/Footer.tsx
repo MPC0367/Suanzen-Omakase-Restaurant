@@ -1,6 +1,9 @@
 import { Mark } from "./Mark";
 import Address from "./Address";
+import Link from "next/link";
+import CookieSettings from "./CookieSettings";
 import O2Credit from "./O2Credit";
+import { privacy } from "@/content/privacy";
 import { restaurant } from "@/content/restaurant";
 import { getDict, type Locale, pick } from "@/content/dictionary";
 
@@ -45,6 +48,10 @@ export default function Footer({ locale }: { locale: Locale }) {
 
       <div className="shell foot__base">
         <p>© {new Date().getFullYear()} {r.name.en}. {t.footer.rights}</p>
+        <p className="foot__legal">
+          <Link href={`/${locale}/privacy/`}>{privacy[locale].title}</Link>
+          <CookieSettings label={privacy[locale].settings} />
+        </p>
         <O2Credit locale={locale} />
         <a href="#main" className="foot__top">{t.a11y.toTop}</a>
       </div>

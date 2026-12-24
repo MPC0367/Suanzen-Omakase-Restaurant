@@ -13,7 +13,7 @@ export const dynamic = "force-static";
  * (they canonicalise or noindex themselves) and /404/.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", ...activeCourses.map((c) => `/courses/${c.slug}/`)];
+  const paths = ["/", ...activeCourses.map((c) => `/courses/${c.slug}/`), "/privacy/"];
   return paths.flatMap((path) =>
     locales.map((locale) => ({
       url: `${SITE}/${locale}${path}`,

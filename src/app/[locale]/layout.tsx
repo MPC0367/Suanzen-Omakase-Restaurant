@@ -6,12 +6,15 @@ import "../chrome.css";
 import "../sections.css";
 import "../pages.css";
 import "../advisor.css";
+import "../cookies.css";
 import { dict, isLocale, localeInfo, locales, pick } from "@/content/dictionary";
 import { restaurant, val } from "@/content/restaurant";
 import { activeCourses, formatBaht } from "@/content/courses";
 import { SITE, OG_IMAGE, languageAlternates, ogLocales } from "@/lib/site";
 import Curtain from "@/components/Curtain";
 import Backdrop from "@/components/Backdrop";
+import { COUNTER_SITE, COUNTER_SRC } from "@/lib/measure";
+import { asset } from "@/lib/asset";
 
 /* Display — Mincho for Latin and the Japanese numerals in the course names.
    Thai has no glyphs in Shippori, so the stack falls through to Noto Serif
@@ -176,6 +179,9 @@ export default async function LocaleLayout({
         <Backdrop />
         <Curtain />
         {children}
+        {/* Asks about Google Analytics, on the restaurant's own domain only (src/lib/measure.ts). */}
+        <script defer src={asset("/consent.js")} data-consent="suan-zen" />
+        {COUNTER_SITE ? <script defer src={COUNTER_SRC} data-site={COUNTER_SITE} /> : null}
       </body>
     </html>
   );

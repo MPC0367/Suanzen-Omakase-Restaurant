@@ -25,7 +25,7 @@ const ogOf = (html) => (html.match(/<meta (?:property|name)="(?:og|twitter):[^>]
 
 /* ── Every page: there, listed, nothing internal, no stale LINE ID ──────── */
 console.log("every page");
-const paths = ["/en/", "/th/", "/zh/", ...SLUGS.flatMap((s) => [`/en/courses/${s}/`, `/th/courses/${s}/`, `/zh/courses/${s}/`])];
+const paths = ["/en/", "/th/", "/zh/", ...SLUGS.flatMap((s) => [`/en/courses/${s}/`, `/th/courses/${s}/`, `/zh/courses/${s}/`]), "/en/privacy/", "/th/privacy/", "/zh/privacy/"];
 const bad = [];
 for (const p of paths) {
   const r = await fetch(B + p);
