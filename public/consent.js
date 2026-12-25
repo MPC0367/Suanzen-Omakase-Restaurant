@@ -1,8 +1,7 @@
-/* O2: Google Analytics only after a visitor's yes, for the client sites that share https://mpc0367.github.io (25 Dec 2026).
-   Ported from Mahakrang's js/consent.js, live since 22 Nov 2026. One file for four sites; each page names its site:
-     <link rel="stylesheet" href="…/consent.css">
-     <script src="…/consent.js" data-consent="saha-pankao" defer></script>
-   The words were approved by the founder on 25 Dec 2026 (vault: clients/google-analytics-wording-four-sites.md). The
+/* Google Analytics only after a guest's yes, for suanzenomakase.com (O2 Design Studio, 25 Dec 2026).
+   The page loads it with <script src="/consent.js" data-consent="suan-zen" defer></script>; its look is in
+   src/app/cookies.css and its privacy page is src/content/privacy.ts.
+   The words were approved by O2 on 25 Dec 2026. The
    numbers in them must match this file: 180 days, the two cookie names, and the property's 2-month retention.
 
    In order, on every page:
@@ -10,19 +9,11 @@
      2. a browser that sends Global Privacy Control or Do Not Track is never asked and never measured;
      3. a kept answer is followed, otherwise the question shows, Accept and Decline alike. No answer is a no;
      4. only after Accept does anything load from Google Analytics, with every advertising signal denied.
-   Because these sites share one address, each keeps its cookies in its own folder and its answer under its own name:
-   Decline on one never touches another, and no visitor number is shared between two clients. */
+   The cookies belong to this address alone. */
 (function () {
   'use strict';
   var me = document.currentScript;
   var SITES = {
-    'krungthep-kreetha': { id: 'G-LHS8780YEX', at: 'https://mpc0367.github.io/krungthep-kreetha/', policy: '{lang}/privacy/' },
-    'saha-pankao': { id: 'G-LNML0FEZCF', at: 'https://mpc0367.github.io/pankao-review/', policy: '{lang}/privacy/' },
-    'certified': { id: 'G-ZPKTRZBZMV', at: 'https://mpc0367.github.io/certified-v10/', policy: 'privacy/' },
-    /* a one-page site: its pages sit after a "#". Only these names are ever sent, never the rest of the address,
-       because the finished-booking page holds the booking number. Everything under "order" is sent as "reservation". */
-    'little-house-flower': { id: 'G-ZE7W643HTV', at: 'https://mpc0367.github.io/Little-House-Flower/', policy: '#/privacy',
-      pages: ['flowers', 'occasions', 'meanings', 'custom', 'instagram', 'story', 'contact', 'privacy'], hidden: { order: 'reservation' } },
     /* its own domain; pages and languages change without a load (Next.js), and an opening curtain covers the screen */
     'suan-zen': { id: 'G-3G7SWR9RHW', at: 'https://suanzenomakase.com/', policy: '{lang}/privacy/', moves: true, curtain: '.curtain' }
   };
@@ -56,13 +47,7 @@
       savedOff: '保存しました。Google Analytics は無効になり、このサイトに設定した Cookie は削除されました。',
       signal: 'お使いのブラウザが追跡しないよう求めているため（Global Privacy Control または Do Not Track）、Google Analytics は無効のままです。' }
   };
-  /* Little House Flower speaks in the shop's own voice in Thai */
-  if (NAME === 'little-house-flower') {
-    WORDS.th.askH = 'อนุญาตให้ใช้คุกกี้ของ Google Analytics ไหมคะ';
-    WORDS.th.askP = 'ถ้าคุณอนุญาต ทางร้านจะใช้คุกกี้ของ Google Analytics เพื่อนับจำนวนการเข้าชมและดูว่าหน้าไหนมีคนอ่าน ไม่ใช้เพื่อการโฆษณา และไม่ส่งสิ่งที่คุณพิมพ์ค่ะ';
-    WORDS.th.more = 'อ่านนโยบายความเป็นส่วนตัว';
-  }
-  /* read each time: two of the sites change language without loading a new page */
+  /* read each time: the site changes language without loading a new page */
   function lang() { var l = (H.getAttribute('lang') || 'en').slice(0, 2).toLowerCase(); return WORDS[l] ? l : 'en'; }
   function policy() { return BASE + S.policy.replace('{lang}', lang()); }
   function signal() { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'; }
@@ -79,8 +64,7 @@
     try { localStorage.setItem(KEY, JSON.stringify({ version: VERSION, analytics: yes, at: new Date(now).toISOString(), expires: new Date(now + DAYS * 86400000).toISOString() })); } catch (e) { /* holds for this page */ }
   }
 
-  /* what Google is told: the page's address with nothing after it, and of a referrer only its site. Another folder of
-     the shared address is another client's site, so it is told as the address alone, never by name. */
+  /* what Google is told: the page's address with nothing after it, and of a referrer only its site. */
   function hashPage() {
     var p = location.hash.replace(/^#\/?/, '').split(/[?&]/)[0].split('/')[0];
     if (S.hidden && Object.prototype.hasOwnProperty.call(S.hidden, p)) return S.hidden[p];

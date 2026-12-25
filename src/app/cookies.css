@@ -1,4 +1,4 @@
-/* O2: the cookie question (consent.js, 25 Dec 2026). Each site sets the five colours below to its own; Accept and Decline
+/* O2: the cookie question (consent.js, 25 Dec 2026). The five colours below are the site’s own; Accept and Decline
    are drawn exactly alike. A card at the foot of the screen that never blocks the page. */
 .o2-cookie {
   --o2c-bg: var(--paper, #fff); --o2c-ink: var(--ink, #171614); --o2c-soft: var(--ink-soft, #3b3833);
@@ -30,12 +30,6 @@
 @media (max-width: 40rem) { .o2-cookie { left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); width: auto; } }
 @media (prefers-reduced-motion: reduce) { .o2-cookie { animation: none; } .o2-cookie__btn { transition: none; } }
 @media (forced-colors: active) { .o2-cookie, .o2-cookie__btn { border: 1px solid CanvasText; } }
-/* Sites with a bar of their own along the bottom of the screen: the card sits above it, or the bar covers both buttons. */
-.o2-cookie[data-site=certified] { bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 6rem);
-  --o2c-bg: #141416; --o2c-ink: #f4f2ee; --o2c-soft: #c9c6c0; --o2c-line: rgb(255 255 255 / 0.22); --o2c-edge: rgb(255 255 255 / 0.6); border-radius: 0; }
-.o2-cookie[data-site=certified] .o2-cookie__btn { border-radius: 0; }
-@media (hover: hover) { .o2-cookie[data-site=certified] .o2-cookie__btn:hover { background: rgb(255 255 255 / 0.08); } }
-@media (max-width: 64rem) { .o2-cookie[data-site=little-house-flower] { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 6rem); } }
 @media print { .o2-cookie { display: none; } }
 
 /* Suan Zen's own colours: the dark page, the restaurant's warm white. */
