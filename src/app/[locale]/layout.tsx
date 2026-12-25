@@ -181,7 +181,7 @@ export default async function LocaleLayout({
         {children}
         {/* Asks about Google Analytics, on the restaurant's own domain only (src/lib/measure.ts). */}
         <script defer src={asset("/consent.js")} data-consent="suan-zen" />
-        {COUNTER_SITE ? <script defer src={COUNTER_SRC} data-site={COUNTER_SITE} /> : null}
+        {COUNTER_SITE ? <script async src={COUNTER_SRC} data-site={COUNTER_SITE} /> : null}
       </body>
     </html>
   );

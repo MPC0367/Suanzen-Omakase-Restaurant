@@ -55,6 +55,9 @@ jobs:
         env:
           # Where canonical, hreflang, og:url and og:image point.
           NEXT_PUBLIC_SITE_ORIGIN: ${{ steps.base.outputs.origin }}
+          # O2's visit counter (src/lib/measure.ts): this site's name there. Without
+          # this line the counter, and its words on the privacy page, are off.
+          NEXT_PUBLIC_O2_COUNTER: suan-zen
         run: node scripts/export.mjs --base "${{ steps.base.outputs.path }}"
 
 
