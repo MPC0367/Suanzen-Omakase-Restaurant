@@ -15,6 +15,8 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { withSpine } from "./website-texts";
+
 export type Locale = "en" | "th" | "zh";
 export const locales: Locale[] = ["en", "th", "zh"];
 export const defaultLocale: Locale = "en";
@@ -745,5 +747,5 @@ const zh: Dict = {
   },
 };
 
-export const dict: L10n<Dict> = { en, th, zh };
+export const dict: L10n<Dict> = withSpine("dict", { en, th, zh });
 export const getDict = (locale: Locale): Dict => dict[locale];

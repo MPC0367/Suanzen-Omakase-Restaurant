@@ -29,6 +29,7 @@
   var NAME = me && me.getAttribute('data-consent'), S = SITES[NAME];
   if (!S) return;
   var ID = S.id, HOME = new URL(S.at), VERSION = 1, DAYS = 180, KEY = 'o2.cookies.' + NAME, LAYER = 'o2gtag', H = document.documentElement;
+  if (window.parent !== window) return;    /* shown inside another page, as in SPINE's text editor: never asked, never counted */
   var TEST = window.__o2GaTest === true;   /* a local browser test sets this first, and answers Google's hosts itself */
   if (!TEST && !(location.origin === HOME.origin && location.pathname.indexOf(HOME.pathname) === 0)) return;
   var BASE = HOME.pathname;

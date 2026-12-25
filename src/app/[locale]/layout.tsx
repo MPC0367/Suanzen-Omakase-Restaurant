@@ -89,6 +89,9 @@ export async function generateMetadata({
   };
 }
 
+/** Does nothing for a visitor: it runs only inside SPINE's own preview frame. */
+const SPINE_PREVIEW = `if(window.parent!==window&&/[?&]spine-preview=1(&|$)/.test(location.search)){var s=document.createElement("script");s.src="${asset("/cms/preview.js")}";document.head.appendChild(s)}`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
@@ -181,6 +184,8 @@ export default async function LocaleLayout({
         {children}
         {/* Asks about Google Analytics, on the restaurant's own domain only (src/lib/measure.ts). */}
         <script defer src={asset("/consent.js")} data-consent="suan-zen" />
+        {/* SPINE's Website > Texts shows this page in a frame; only there does it load its preview (cms/README.md). */}
+        <script dangerouslySetInnerHTML={{ __html: SPINE_PREVIEW }} />
         {COUNTER_SITE ? <script async src={COUNTER_SRC} data-site={COUNTER_SITE} /> : null}
       </body>
     </html>

@@ -10,6 +10,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { serveForSpine } from '../cms/kit/content.mjs';
 
 const root = process.cwd();
 
@@ -57,6 +58,9 @@ try {
 } finally {
   restore();
 }
+
+// The list of texts SPINE reads, their revisions, and its preview (cms/README.md).
+serveForSpine(root, OUT);
 
 // GitHub Pages runs Jekyll by default, which drops folders beginning with _.
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

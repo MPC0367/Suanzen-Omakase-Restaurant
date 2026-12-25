@@ -18,6 +18,7 @@
  */
 
 import type { L10n } from "./dictionary";
+import { withSpine } from "./website-texts";
 
 export type Source =
   /** The restaurant's own Facebook post "5 Courses available…", 2024-09-06. */
@@ -50,7 +51,7 @@ export type Advice = {
   compare?: { food: Text; choice: Text };
 };
 
-export const advice: Advice[] = [
+export const advice: Advice[] = withSpine("advice", [
   {
     id: "zen-kids",
     audience: "younger",
@@ -238,7 +239,7 @@ export const advice: Advice[] = [
       zh: "适合为甜品而来的客人。共三款菜单可选（Zen Sweet A、B、C），每款 5 道甜品。请提前 2 天预约。",
     },
   },
-];
+]);
 
 export const adviceFor = (id: string) => advice.find((a) => a.id === id);
 export const adultIds = advice.filter((a) => a.audience === "adult").map((a) => a.id);
@@ -255,7 +256,7 @@ export type Answer = {
 
 export type Question = { id: string; legend: Text; answers: Answer[]; note?: Text };
 
-export const finder: Question[] = [
+export const finder: Question[] = withSpine("finder", [
   {
     id: "who",
     legend: { en: "Who is dining?", th: "ใครมาทานบ้าง", zh: "谁来用餐？" },
@@ -327,7 +328,7 @@ export const finder: Question[] = [
       },
     ],
   },
-];
+]);
 
 /* ── Copy ────────────────────────────────────────────────────────────────── */
 
@@ -457,7 +458,7 @@ const zh: typeof en = {
   meta: { courseTitle: "{course} — {count} · {tag}", courseDescription: "{course} — {who}" },
 };
 
-export const advisorCopy: L10n<typeof en> = { en, th, zh };
+export const advisorCopy: L10n<typeof en> = withSpine("adviser", { en, th, zh });
 
 /** Fill {placeholders} in a copy string. */
 export const fill = (s: string, vars: Record<string, string | number>) =>
